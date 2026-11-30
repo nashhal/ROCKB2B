@@ -6,6 +6,7 @@ export default async function handler(req, res) {
     await ensureDatabase();
     const user = await currentUser(req);
     if (!user) return json(res, 401, { error: "سجّل الدخول أولًا." });
+    if (user.role !== "owner") return json(res, 403, { error: "كلمة مرور الموظفين موحدة، ولا يمكن تغييرها من الحساب الشخصي." });
     const input = await body(req);
     const currentPassword = String(input.currentPassword || "");
     const newPassword = String(input.newPassword || "");
